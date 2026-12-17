@@ -1,0 +1,35 @@
+/*
+ * Embed build. The host page owns <html> and <body>, so this file does not
+ * load the global preflight.
+ *
+ * The layout needs the preflight resets: the border utilities need
+ * `border: 0 solid`, and headings, lists, buttons, inputs and images need
+ * their resets. So this file loads preflight, and the scope plugin in
+ * vite.embed.config.js moves every rule under `.tgwrapped`. The `html` and
+ * `body` rules become `.tgwrapped` rules, and no rule reaches the host page.
+ *
+ * The layer statement comes first. A host page that runs its own Tailwind then
+ * adds to these layers and does not make a second set.
+ */
+
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./app.css";
+
+/*
+ * Source detection starts only from a file that imports all of Tailwind. This
+ * file does not, so name the sources here. Without this line the build has no
+ * utilities.
+ */
+@source "./**/*.{vue,js}";
+
+/* In the standalone app these styles are on <body>. Here the app root gets them. */
+@layer base {
+  .tgwrapped {
+    @apply bg-cream font-body text-ink antialiased;
+  }
+}

@@ -12,7 +12,8 @@ const card = computed(() => selectedCard())
 </script>
 
 <template>
-  <div class="min-h-screen">
+  <div class="tgwrapped">
+    <!-- style.css and embed.css style this root. The embed build scopes utilities to descendants of .tgwrapped. -->
     <header class="border-b-[3px] border-ink bg-white">
       <div class="mx-auto flex max-w-[1500px] flex-wrap items-center gap-3 px-4 py-3">
         <span class="flex gap-1" aria-hidden="true">

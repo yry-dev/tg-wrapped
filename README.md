@@ -38,6 +38,21 @@ pnpm build     # build the static site into dist/
 pnpm preview   # serve dist/ to check the build
 ```
 
+## Embed build
+
+The embed build puts the app on a page of another site, for example madelyn.sh.
+
+```sh
+pnpm build:embed   # build dist-embed/tgwrapped.iife.js and dist-embed/tgwrapped.css
+```
+
+- The bundle does not include Vue. It reads Vue from `window.Vue`, so the host page must load Vue before the bundle.
+- The bundle mounts the app into `<div id="tgwrapped">`. To use another element, set `data-tgwrapped-mount="<selector>"` on the script tag.
+- Every CSS rule is scoped under `.tgwrapped`, the class of the app root. The build includes Tailwind's preflight, but `build/scope-selectors.js` moves its `html` and `body` rules to `.tgwrapped`. So the stylesheet does not change the host page.
+- The stylesheet holds the fonts as woff2 data URIs, so the host page needs no font files.
+
+`vite.embed.config.js` holds the embed settings. `src/embed.js` and `src/embed.css` are its entry files. The standalone app and the embed build share `src/app.css`.
+
 ## Format and test
 
 ```sh
