@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bowlby One", "Arial Black", system-ui, sans-serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+  --color-ink: #111111;
+  --color-cream: #fff6e9;
+  --color-sky: #5bcefa;
+  --color-blush: #f5a9b8;
+  --color-sun: #ffd23f;
+  --color-hot: #ff5fa2;
+  --shadow-hard: 5px 5px 0 #111111;
+  --shadow-hard-sm: 3px 3px 0 #111111;
+}
+
+@layer base {
+  body {
+    @apply bg-cream font-body text-ink antialiased;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1 rounded-lg border-[3px] border-ink bg-white px-3 py-1.5 text-sm font-bold shadow-hard-sm transition-transform select-none;
+  }
+  .btn:hover:not(:disabled) {
+    @apply -translate-x-px -translate-y-px shadow-hard;
+  }
+  .btn:active:not(:disabled) {
+    @apply translate-x-[3px] translate-y-[3px] shadow-none;
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  .btn:focus-visible,
+  .field:focus-visible {
+    @apply outline-4 outline-offset-2 outline-hot;
+  }
+  .btn-pink {
+    @apply bg-blush;
+  }
+  .btn-sky {
+    @apply bg-sky;
+  }
+  .btn-sun {
+    @apply bg-sun;
+  }
+  .btn-icon {
+    @apply h-9 w-9 p-0 text-base;
+  }
+  .field {
+    @apply w-full rounded-lg border-[3px] border-ink bg-white px-3 py-2 text-base font-medium;
+  }
+  .field:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+  .label {
+    @apply mb-1 block text-xs font-bold tracking-wide uppercase;
+  }
+  .box {
+    @apply rounded-2xl border-[3px] border-ink bg-white p-4 shadow-hard;
+  }
+  .box-title {
+    @apply mb-3 font-display text-xl;
+  }
+}
